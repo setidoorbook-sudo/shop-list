@@ -1,0 +1,45 @@
+try:
+
+    # Create shopping list
+
+    items = ["Bread", "Milk", "Cheese", "Rice", "Eggs"]
+
+    # Write items into file
+
+    file = open("shopping.txt", "w")
+
+    file.writelines([
+        "Bread\n",
+        "Milk\n",
+        "Cheese\n",
+        "Rice\n",
+        "Eggs\n"
+    ])
+
+    file.close()
+
+    print("File saved successfully.")
+
+    # Read the file
+
+    file = open("shopping.txt", "r")
+
+    content = file.read()
+
+    file.close()
+
+    print("\nShopping List:")
+    print(content)
+
+    # Check the word Milk
+
+    if "Milk" in content:
+        print("Milk exists in the file.")
+    else:
+        print("Milk does not exist in the file.")
+
+except FileNotFoundError:
+    print("File not found!")
+
+except:
+    print("An error occurred!")
